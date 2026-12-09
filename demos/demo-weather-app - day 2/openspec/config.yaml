@@ -1,0 +1,66 @@
+schema: spec-driven
+githubCopilot:
+  cloudAgent: false
+
+context: |
+  Demo Weather App is a local React 19, TypeScript, Vite, ASP.NET Core .NET 10,
+  .NET Aspire 13, and Redis sample. It has no live weather provider or
+  authentication.
+
+  Requirements and architecture are durable project context:
+  - Requirements: docs/requirements/
+  - Architecture: docs/architecture/
+  - Architecture decisions: docs/decisions/
+  - Active plans: docs/plans/
+
+  Preserve the relative /api/weatherforecast contract and keep frontend
+  WeatherForecast fields aligned with date, temperatureC, temperatureF, and
+  summary. Treat forecast values as randomly generated synthetic demo data.
+
+  Maintain the Aspire resource boundaries for server, webfrontend, and Redis
+  cache. Reuse service defaults, health checks, Redis output caching, service
+  discovery, and OpenTelemetry behavior. Do not expose development-only
+  diagnostics outside development or add broad exception handlers.
+
+  Preserve accessible loading, error, refresh, unit, and theme states. Theme
+  preference belongs in browser localStorage, defaults to light, and must not
+  be sent to the API. API work must retain nullable type safety and validate
+  trust boundaries.
+
+  No automated test project exists yet. Apply tests should only add focused
+  frontend or .NET test projects when explicitly in scope, keep synthetic and
+  time-dependent behavior deterministic, and avoid Redis or external networks.
+
+rules:
+  proposal:
+    - Reference the affected accepted requirement IDs and relevant ADRs.
+    - State the scope and explicit out-of-scope behavior.
+    - Call out any API-contract, demo-data, public-compatibility, or runtime-
+      topology changes that require an implementation decision.
+  specs:
+    - Use testable Given/When/Then scenarios and preserve existing acceptance
+      criteria unless the change intentionally updates them.
+    - Cover loading, error, accessibility, and compatibility behavior when
+      observable frontend or API behavior changes.
+  design:
+    - Follow the existing React/Vite, ASP.NET minimal API, Aspire, and Redis
+      boundaries.
+    - Use relative /api requests and preserve same-origin deployment behavior.
+  tasks:
+    - Keep each task small, independently implementable, and mapped to a
+      specific change, test, or documentation outcome.
+    - Include the smallest relevant canonical validation for implementation
+      tasks.
+
+operations:
+  apply:
+    guidance:
+      - Prefer targeted changes and reuse existing patterns.
+      - "Do not modify generated build output or dependency lockfiles unless the dependency or tool change requires it."
+      - "Update docs/requirements, docs/architecture, or docs/decisions when behavior, architecture, or durable intent changes."
+      - "Run focused validation before broader validation: dotnet build MyApp1.slnx or npm run lint --prefix frontend and npm run build --prefix frontend as applicable."
+  archive:
+    guidance:
+      - Verify that implementation and focused validation are complete.
+      - Summarize changed behavior and any meaningful compatibility or
+        architectural tradeoffs.
